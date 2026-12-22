@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -285,6 +284,7 @@ footer small { color:#b9c3d2; }
       <a href="#home">Home</a>
       <a href="#categories">Categories</a>
       <a href="#products">Discover</a>
+      <a href="#fashion-guide">Fashion Guide</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -351,6 +351,40 @@ footer small { color:#b9c3d2; }
   </div>
 </section>
 
+<section class="container" id="fashion-guide">
+  <div class="section-title">
+    <h2>Fashion, Footwear & Accessories Guide</h2>
+    <p>Practical shopping guidance to help you compare styles, materials and retailer information.</p>
+  </div>
+
+  <div class="features">
+    <article class="feature">
+      <h3>👕 Clothing & Denim</h3>
+      <p>Explore everyday clothing, denim and wardrobe essentials. Before choosing an item, review its fabric, fit, care instructions and the retailer's size guide.</p>
+    </article>
+    <article class="feature">
+      <h3>👟 Footwear</h3>
+      <p>Compare footwear by intended use, material, comfort features and sizing. Check the retailer's measurement guide because sizes can differ between brands and regions.</p>
+    </article>
+    <article class="feature">
+      <h3>👜 Accessories</h3>
+      <p>Discover bags, belts and other everyday accessories. Review dimensions, materials, product details and care guidance before making a decision.</p>
+    </article>
+  </div>
+
+  <div class="info-section" style="margin-top:22px;">
+    <h2>How to Shop Fashion More Confidently</h2>
+    <ul>
+      <li>Read the full product description and check materials and measurements.</li>
+      <li>Compare the size chart with your own measurements rather than relying only on a size label.</li>
+      <li>Review the retailer's delivery costs, estimated delivery region and return conditions.</li>
+      <li>Check the final price and currency on the retailer's website before ordering.</li>
+      <li>Use only product images, descriptions, discount codes and links that the retailer or affiliate programme authorises.</li>
+    </ul>
+    <p><strong>Shopping across countries:</strong> Retailer availability, shipping destinations, prices, taxes and return options vary by country. Confirm these details directly with the retailer before purchasing.</p>
+    <p><strong>Affiliate transparency:</strong> GlobalCart may earn a commission from qualifying purchases made through approved affiliate links, where applicable. Any such relationship will be disclosed near the relevant link. This guide is independent general shopping information and does not imply endorsement by a particular brand.</p>
+  </div>
+</section>
 <section class="container" id="about">
   <div class="info-section">
     <h2>About GlobalCart</h2>
@@ -501,6 +535,7 @@ document.getElementById("chatToggle").addEventListener("click", () => {
   chatPanel.classList.toggle("open");
   if (chatPanel.classList.contains("open")) chatText.focus();
 });
+
 document.getElementById("chatClose").addEventListener("click", () => {
   chatPanel.classList.remove("open");
 });
@@ -519,27 +554,35 @@ function getBotAnswer(question) {
   if (q.includes("hello") || q.includes("hi") || q.includes("hey")) {
     return "Hello! Welcome to GlobalCart. What would you like help with?";
   }
+
   if (q.includes("category") || q.includes("categories")) {
     return "We feature five categories: Electronics, Home & Living, Fashion, Beauty and Accessories. Browse them in the Categories section.";
   }
+
   if (q.includes("return") || q.includes("refund")) {
     return "Purchases are completed with the external retailer, not GlobalCart. Please contact the retailer directly and follow its returns and refund policy.";
   }
+
   if (q.includes("order") || q.includes("tracking") || q.includes("delivery") || q.includes("shipping")) {
     return "GlobalCart does not process orders or provide order tracking. If you purchased from a retailer, please contact that retailer using your order confirmation.";
   }
+
   if (q.includes("price") || q.includes("cost") || q.includes("discount")) {
     return "This version contains demonstration listings, not live prices or offers. Check the retailer's website for current pricing and availability once approved links are available.";
   }
+
   if (q.includes("affiliate") || q.includes("commission")) {
     return "GlobalCart plans to use affiliate links. If approved links are added, we may earn a commission from qualifying purchases. See our Affiliate Disclosure.";
   }
+
   if (q.includes("contact") || q.includes("support") || q.includes("email")) {
     return "Our dedicated support email is being prepared. For now, you can use this chatbot for general website information.";
   }
+
   if (q.includes("payment") || q.includes("pay")) {
     return "GlobalCart does not accept payments. If you follow a retailer link in the future, payment will be handled by that retailer.";
   }
+
   if (q.includes("about") || q.includes("globalcart")) {
     return "GlobalCart is a product discovery platform designed to help visitors explore shopping ideas across several categories.";
   }
