@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101d35">
+<meta name="description" content="Discover carefully selected products for everyday life at GlobalCart. Explore shopping finds across multiple categories.">
+<title>GlobalCart | Discover More. Shop Smarter.</title>
+<style>
+:root{
+  --navy:#101d35;--blue:#2457d6;--gold:#d9a441;
+  --ink:#18243a;--muted:#718096;--bg:#f5f7fb;
+  --white:#fff;--line:#e8edf4;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+.topbar{background:var(--navy);color:#fff;text-align:center;padding:9px;font-size:12px;letter-spacing:.4px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.nav{max-width:1200px;margin:auto;padding:17px 22px;display:flex;align-items:center;gap:28px}
+.logo{font-size:25px;font-weight:850;letter-spacing:-1px;color:var(--navy);white-space:nowrap}
+.logo span{color:var(--blue)}
+.search{flex:1;display:flex;background:#f2f4f8;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.search input{border:0;background:transparent;padding:13px;width:100%;outline:none}
+.search button{border:0;background:var(--blue);color:white;padding:0 19px;cursor:pointer}
+.nav a{font-size:13px;font-weight:650;white-space:nowrap}
+.hero{max-width:1200px;margin:28px auto;padding:0 22px}
+.hero-inner{background:linear-gradient(115deg,#101d35,#203d70);border-radius:18px;color:white;padding:65px 55px;position:relative;overflow:hidden}
+.hero-inner:after{content:"GC";position:absolute;right:5%;top:-55px;font-size:250px;font-weight:900;color:#ffffff0c}
+.eyebrow{color:#f0c36c;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.hero h1{font-size:clamp(35px,5vw,58px);line-height:1.08;max-width:650px;margin:17px 0}
+.hero p{color:#d6deec;max-width:510px;line-height:1.8}
+.primary{display:inline-block;background:#e9b653;color:#17233b;padding:14px 22px;border-radius:7px;font-weight:800;margin-top:15px}
+.features{max-width:1156px;margin:25px auto;padding:0 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.feature{background:white;border:1px solid var(--line);padding:19px;border-radius:10px}
+.feature b{display:block;font-size:14px;margin-bottom:5px}
+.feature small{color:var(--muted)}
+main{max-width:1200px;margin:45px auto;padding:0 22px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:20px}
+.section-head h2{font-size:27px;margin:0}
+.section-head p{color:var(--muted);font-size:13px;margin:7px 0 0}
+.categories{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:23px}
+.chip{background:#fff;border:1px solid var(--line);padding:10px 16px;border-radius:30px;cursor:pointer;color:var(--ink);font-size:13px}
+.chip.active,.chip:hover{background:var(--navy);color:white;border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 28px #17243a12}
+.product-image{height:190px;background:#eef2f8;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.product-image img{width:100%;height:100%;object-fit:cover}
+.product-image .placeholder{font-size:55px}
+.card-body{padding:16px}
+.tag{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--blue);font-weight:800}
+.card h3{font-size:15px;margin:9px 0;line-height:1.4}
+.card p{font-size:12px;color:var(--muted);line-height:1.6;min-height:38px}
+.price{font-weight:800;font-size:17px;margin:12px 0;color:var(--navy)}
+.buy{display:block;text-align:center;background:var(--navy);color:white;padding:11px;border-radius:6px;font-size:12px;font-weight:750}
+.buy:hover{background:var(--blue)}
+.empty{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted)}
+.note{background:#fff8e9;border:1px solid #f2e3c4;padding:14px;border-radius:8px;font-size:12px;color:#69552e;line-height:1.7;margin-top:22px}
+footer{background:var(--navy);color:white;margin-top:65px;padding:45px 22px}
+.footer-inner{max-width:1156px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px}
+footer p,footer a{font-size:13px;color:#c4cee0;line-height:1.8}
+footer h3{font-size:14px}
+footer a{display:block;margin:7px 0}
+.copyright{border-top:1px solid #ffffff22;margin:30px auto 0;padding-top:18px;max-width:1156px;font-size:11px;color:#aebbd0}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{flex-wrap:wrap;gap:13px}.search{order:3;flex-basis:100%}.hero-inner{padding:45px 27px}.features{grid-template-columns:1fr}.footer-inner{grid-template-columns:1fr 1fr}}
+@media(max-width:440px){.grid{gap:10px}.product-image{height:145px}.card-body{padding:11px}.card h3{font-size:13px}.hero-inner{padding:37px 22px}.footer-inner{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="topbar">DISCOVER GREAT FINDS • SHOP FROM AROUND THE WORLD</div>
+<header>
+  <div class="nav">
+    <a class="logo" href="#">Global<span>Cart.</span></a>
+    <div class="search">
+      <input id="searchInput" type="search" placeholder="Search products and categories..." aria-label="Search products">
+      <button id="searchBtn">Search</button>
+    </div>
+    <a href="#products">Explore Products</a>
+    <a href="#about">About</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">A world of discovery</div>
+    <h1>Discover More.<br>Shop Smarter.</h1>
+    <p>Explore interesting finds, everyday essentials and inspiring products from shopping destinations around the world.</p>
+    <a href="#products" class="primary">Explore the Collection →</a>
+  </div>
+</section>
+
+<section class="features">
+  <div class="feature"><b>🌍 Worldwide Discovery</b><small>Explore products from international shopping destinations.</small></div>
+  <div class="feature"><b>✦ Curated Finds</b><small>Browse selections across useful product categories.</small></div>
+  <div class="feature"><b>↗ Trusted Retailers</b><small>Purchase through the retailer's own website.</small></div>
+</section>
+
+<main id="products">
+  <div class="section-head">
+    <div><h2>Explore Products</h2><p>Discover your next favourite find.</p></div>
+  </div>
+  <div class="categories" id="categories">
+    <button class="chip active" data-category="All">All Products</button>
+    <button class="chip" data-category="Electronics">Electronics</button>
+    <button class="chip" data-category="Home">Home & Living</button>
+    <button class="chip" data-category="Fashion">Fashion</button>
+    <button class="chip" data-category="Beauty">Beauty</button>
+    <button class="chip" data-category="Accessories">Accessories</button>
+  </div>
+  <div class="grid" id="productGrid"></div>
+  <div class="note">Affiliate disclosure: Some links on this website may be affiliate links. If you purchase through an eligible link, GlobalCart may earn a commission at no additional cost to you. Affiliate links will be activated after programme approval.</div>
+</main>
+
+<section id="about" style="max-width:1156px;margin:45px auto;padding:0 22px">
+  <h2>About GlobalCart</h2>
+  <p style="color:#718096;line-height:1.8;max-width:750px">GlobalCart is a product discovery storefront designed to help shoppers explore interesting products across multiple categories. Our goal is to make discovering useful products simple and accessible.</p>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div><div class="logo" style="color:white">Global<span>Cart.</span></div><p>Discover more. Shop smarter. Explore products and shopping destinations from around the world.</p></div>
+    <div><h3>Explore</h3><a href="#products">Products</a><a href="#about">About Us</a></div>
+    <div><h3>Information</h3><a href="#disclosure">Affiliate Disclosure</a><a href="mailto:contact@globalcart.example">Contact</a></div>
+  </div>
+  <div class="copyright">© <span id="year"></span> GlobalCart. All rights reserved.</div>
+</footer>
+
+<script>
+const products = [
+ {name:"Wireless Audio Headphones",category:"Electronics",description:"Discover audio accessories for everyday listening.",price:"See retailer price",icon:"🎧",image:""},
+ {name:"Smart Desk Lamp",category:"Home",description:"Explore practical lighting for your workspace.",price:"See retailer price",icon:"💡",image:""},
+ {name:"Everyday Travel Backpack",category:"Fashion",description:"Browse bags and everyday travel essentials.",price:"See retailer price",icon:"🎒",image:""},
+ {name:"Minimal Wrist Watch",category:"Accessories",description:"Discover accessories for everyday style.",price:"See retailer price",icon:"⌚",image:""},
+ {name:"Skincare Essentials",category:"Beauty",description:"Explore beauty and personal care selections.",price:"See retailer price",icon:"🧴",image:""},
+ {name:"Portable Bluetooth Speaker",category:"Electronics",description:"Browse portable audio and entertainment products.",price:"See retailer price",icon:"🔊",image:""},
+ {name:"Decorative Home Vase",category:"Home",description:"Discover decorative ideas for your home.",price:"See retailer price",icon:"🏺",image:""},
+ {name:"Classic Sunglasses",category:"Accessories",description:"Explore everyday fashion accessories.",price:"See retailer price",icon:"🕶️",image:""}
+];
+let activeCategory="All";
+const grid=document.getElementById("productGrid");
+const search=document.getElementById("searchInput");
+
+function render(){
+ const q=search.value.trim().toLowerCase();
+ const filtered=products.filter(p=>
+  (activeCategory==="All"||p.category===activeCategory)&&
+  (p.name+" "+p.category+" "+p.description).toLowerCase().includes(q)
+ );
+ grid.innerHTML="";
+ if(!filtered.length){
+  grid.innerHTML='<div class="empty">No matching products found. Try another search.</div>';
+  return;
+ }
+ filtered.forEach(p=>{
+  const card=document.createElement("article");
+  card.className="card";
+  const visual=p.image
+   ? '<img src="'+p.image+'" alt="">'
+   : '<span class="placeholder">'+p.icon+'</span>';
+  card.innerHTML='<div class="product-image">'+visual+'</div>'+
+   '<div class="card-body"><div class="tag">'+p.category+'</div>'+
+   '<h3>'+p.name+'</h3><p>'+p.description+'</p>'+
+   '<div class="price">'+p.price+'</div>'+
+   '<a class="buy" href="#disclosure">Coming Soon</a></div>';
+  grid.appendChild(card);
+ });
+}
+document.getElementById("categories").addEventListener("click",e=>{
+ const btn=e.target.closest("button[data-category]");
+ if(!btn)return;
+ activeCategory=btn.dataset.category;
+ document.querySelectorAll(".chip").forEach(b=>b.classList.toggle("active",b===btn));
+ render();
+});
+search.addEventListener("input",render);
+document.getElementById("searchBtn").addEventListener("click",render);
+document.getElementById("year").textContent=new Date().getFullYear();
+render();
+</script>
+</body>
+</html>
+
